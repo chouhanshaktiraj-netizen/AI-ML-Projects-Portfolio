@@ -1,0 +1,291 @@
+/* ==========================================
+   ANIMATED BACKGROUND
+========================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-10;
+
+    background:linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #1e293b
+    );
+
+}
+
+/* Floating Glow Balls */
+
+.background span{
+
+    position:absolute;
+
+    display:block;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    animation:move 20s linear infinite;
+
+}
+
+/* Blue */
+
+.background span:nth-child(1){
+
+    width:350px;
+    height:350px;
+
+    left:-120px;
+    top:-80px;
+
+    background:rgba(37,99,235,.35);
+
+}
+
+/* Purple */
+
+.background span:nth-child(2){
+
+    width:450px;
+    height:450px;
+
+    right:-180px;
+    top:100px;
+
+    background:rgba(124,58,237,.30);
+
+    animation-duration:24s;
+
+}
+
+/* Pink */
+
+.background span:nth-child(3){
+
+    width:380px;
+    height:380px;
+
+    bottom:-120px;
+    left:40%;
+
+    background:rgba(236,72,153,.25);
+
+    animation-duration:28s;
+
+}
+
+/* ==========================================
+   FLOATING BACKGROUND
+========================================== */
+
+@keyframes move{
+
+    0%{
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+            translate(60px,-60px)
+            scale(1.2);
+
+    }
+
+    100%{
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   FADE ANIMATION
+========================================== */
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:all .8s ease;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ==========================================
+   ZOOM
+========================================== */
+
+.zoom{
+
+    animation:zoomIn .8s ease;
+
+}
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.85);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   BUTTON GLOW
+========================================== */
+
+.predict-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.predict-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120%;
+
+    top:0;
+
+    width:60%;
+
+    height:100%;
+
+    background:rgba(255,255,255,.25);
+
+    transform:skewX(-25deg);
+
+}
+
+.predict-btn:hover::before{
+
+    animation:shine .8s;
+
+}
+
+@keyframes shine{
+
+    100%{
+
+        left:150%;
+
+    }
+
+}
+
+/* ==========================================
+   IMAGE HOVER
+========================================== */
+
+img{
+
+    transition:.45s;
+
+}
+
+img:hover{
+
+    transform:scale(1.03);
+
+}
+
+/* ==========================================
+   SECTION TRANSITION
+========================================== */
+
+section{
+
+    animation:fadeSection 1s ease;
+
+}
+
+@keyframes fadeSection{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0f172a;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+        #2563eb,
+        #7c3aed
+    );
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#60a5fa;
+
+}

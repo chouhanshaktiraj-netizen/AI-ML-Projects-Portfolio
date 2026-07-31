@@ -1,0 +1,189 @@
+# ============================================
+# AI & Machine Learning Projects Portfolio
+# Central .gitignore
+# ============================================
+
+
+# ============================================
+# DATASETS
+# ============================================
+
+# Adult Census Income Classification
+Adult-Census-Income-Classification/*.csv
+Adult-Census-Income-Classification/data/
+
+# Breast Cancer Classification KNN
+Breast-Cancer-Classification-KNN/*.csv
+Breast-Cancer-Classification-KNN/data/
+
+# CIFAR-10 Dataset
+CIFAR10-CNN-Image-Classification/data/
+CIFAR10-CNN-Image-Classification/*.zip
+
+# Face Recognition Dataset (LFW)
+Face-Recognition-Using-CNN/data/
+Face-Recognition-Using-CNN/*.jpg
+Face-Recognition-Using-CNN/*.png
+
+# CineVerse Movie Recommendation Dataset
+CineVerse-AI-Movie-Recommendation-System/data/
+CineVerse-AI-Movie-Recommendation-System/movies.csv
+CineVerse-AI-Movie-Recommendation-System/credits.csv
+
+# RAG Chatbot Documents
+RAG-Chatbot/data/
+RAG-Chatbot/documents/
+RAG-Chatbot/*.pdf
+
+
+# ============================================
+# API KEYS & ENVIRONMENT VARIABLES
+# ============================================
+
+.env
+.env.*
+*.key
+config.py
+
+
+# ============================================
+# PYTHON FILES
+# ============================================
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+build/
+dist/
+
+
+# ============================================
+# VIRTUAL ENVIRONMENTS
+# ============================================
+
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+
+# ============================================
+# JUPYTER NOTEBOOK
+# ============================================
+
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+
+# ============================================
+# MACHINE LEARNING MODEL FILES
+# ============================================
+
+# Scikit-learn Models
+*.pkl
+*.pickle
+*.joblib
+
+# TensorFlow / Keras Models
+*.h5
+*.hdf5
+*.keras
+
+# PyTorch Models
+*.pt
+*.pth
+
+# ONNX Models
+*.onnx
+
+
+# ============================================
+# PROJECT SPECIFIC MODELS
+# ============================================
+
+# Iris Classifier
+iris-flower-classifier-ai/iris_model.pkl
+
+# Movie Recommendation System
+CineVerse-AI-Movie-Recommendation-System/model/
+CineVerse-AI-Movie-Recommendation-System/*.pkl
+
+# RAG Chatbot Vector Database
+RAG-Chatbot/faiss_index/
+RAG-Chatbot/vectorstore/
+
+
+# ============================================
+# REINFORCEMENT LEARNING FILES
+# ============================================
+
+# PPO CartPole
+PPO-CartPole-v1-Reinforcement-Learning/logs/
+PPO-CartPole-v1-Reinforcement-Learning/videos/
+PPO-CartPole-v1-Reinforcement-Learning/*.zip
+
+# Lunar Landing PPO
+Autonomous-Lunar-Landing-PPO/logs/
+Autonomous-Lunar-Landing-PPO/videos/
+Autonomous-Lunar-Landing-PPO/*.zip
+
+
+# ============================================
+# FLASK / FASTAPI FILES
+# ============================================
+
+instance/
+*.sqlite3
+
+# Flask uploads
+uploads/
+static/uploads/
+
+
+# ============================================
+# IDE FILES
+# ============================================
+
+.vscode/
+.idea/
+
+*.swp
+*.swo
+*~
+
+
+# ============================================
+# OS GENERATED FILES
+# ============================================
+
+.DS_Store
+Thumbs.db
+
+
+# ============================================
+# LOG FILES
+# ============================================
+
+*.log
+
+
+# ============================================
+# LARGE FILES
+# ============================================
+
+*.zip
+*.tar.gz
+*.rar
+
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+
+*.tmp
+*.bak
+*.cache

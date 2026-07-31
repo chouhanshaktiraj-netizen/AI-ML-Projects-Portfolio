@@ -1,0 +1,155 @@
+/* ==========================================
+   NAVBAR
+========================================== */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(15,23,42,0.55);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    z-index:1000;
+
+    transition:.35s ease;
+}
+
+/* Logo */
+
+.logo{
+
+    font-size:28px;
+    font-weight:700;
+
+    color:#ffffff;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.logo:hover{
+
+    color:#60a5fa;
+
+    transform:scale(1.05);
+
+}
+
+/* Navigation Links */
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:40px;
+
+}
+
+nav ul li{
+
+    position:relative;
+
+}
+
+nav ul li a{
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.35s;
+
+}
+
+/* Hover */
+
+nav ul li a:hover{
+
+    color:#60a5fa;
+
+}
+
+/* Underline Animation */
+
+nav ul li a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        #60a5fa,
+        #8b5cf6
+    );
+
+    border-radius:10px;
+
+    transition:.35s;
+
+}
+
+nav ul li:hover a::after{
+
+    width:100%;
+
+}
+
+/* Active Link */
+
+nav ul li a.active{
+
+    color:#60a5fa;
+
+}
+
+/* Mobile Menu Button */
+
+.menu-btn{
+
+    display:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    color:white;
+
+}
+
+/* Navbar Shadow on Scroll */
+
+nav.scrolled{
+
+    background:rgba(15,23,42,.92);
+
+    box-shadow:
+
+    0 10px 35px rgba(0,0,0,.35);
+
+}

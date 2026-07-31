@@ -1,0 +1,315 @@
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+/* ==============================
+   Large Tablets (≤1200px)
+============================== */
+
+@media (max-width:1200px){
+
+    section{
+        padding:80px 6%;
+    }
+
+    .hero{
+        gap:50px;
+    }
+
+    .hero-text h1{
+        font-size:60px;
+    }
+
+    .hero-image img{
+        width:420px;
+    }
+
+}
+
+
+/* ==============================
+   Tablets (≤992px)
+============================== */
+
+@media (max-width:992px){
+
+    nav{
+        padding:18px 6%;
+    }
+
+    nav ul{
+        gap:22px;
+    }
+
+    .hero{
+
+        flex-direction:column-reverse;
+        text-align:center;
+
+    }
+
+    .hero-text{
+
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+
+    }
+
+    .hero-text p{
+
+        max-width:700px;
+
+    }
+
+    .hero-image img{
+
+        width:380px;
+
+    }
+
+    .hero-stats{
+
+        justify-content:center;
+        flex-wrap:wrap;
+
+    }
+
+    .flower-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+/* ==============================
+   Mobile (≤768px)
+============================== */
+
+@media (max-width:768px){
+
+    nav{
+
+        flex-direction:column;
+        gap:18px;
+
+    }
+
+    nav ul{
+
+        flex-wrap:wrap;
+        justify-content:center;
+
+    }
+
+    .hero{
+
+        padding-top:160px;
+
+    }
+
+    .hero-text h1{
+
+        font-size:48px;
+
+    }
+
+    .hero-text p{
+
+        font-size:17px;
+        line-height:30px;
+
+    }
+
+    .hero-btn{
+
+        width:220px;
+
+    }
+
+    .hero-image img{
+
+        width:320px;
+
+    }
+
+    .hero-stats{
+
+        gap:20px;
+
+    }
+
+    .hero-stats .stat{
+
+        min-width:120px;
+
+    }
+
+    .flowers h2,
+    .predict-card h2,
+    .about h2{
+
+        font-size:36px;
+
+    }
+
+    .flower-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .predict-card{
+
+        padding:30px;
+
+    }
+
+    .result-card{
+
+        padding:30px;
+
+    }
+
+    .result-card img{
+
+        width:200px;
+        height:200px;
+
+    }
+
+}
+
+
+/* ==============================
+   Small Phones (≤576px)
+============================== */
+
+@media (max-width:576px){
+
+    section{
+
+        padding:70px 5%;
+
+    }
+
+    .hero{
+
+        padding-top:170px;
+
+    }
+
+    .hero-text h1{
+
+        font-size:38px;
+
+    }
+
+    .hero-text p{
+
+        font-size:15px;
+
+    }
+
+    .hero-image img{
+
+        width:260px;
+
+    }
+
+    .predict-card{
+
+        padding:22px;
+
+    }
+
+    .predict-card h2{
+
+        font-size:30px;
+
+    }
+
+    .input-box input{
+
+        padding:14px;
+
+        font-size:15px;
+
+    }
+
+    .predict-btn{
+
+        padding:16px;
+
+        font-size:16px;
+
+    }
+
+    .result-card h2{
+
+        font-size:28px;
+
+    }
+
+    .footer-container{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .social-icons{
+
+        justify-content:center;
+
+    }
+
+}
+
+
+/* ==============================
+   Very Small Devices (≤400px)
+============================== */
+
+@media (max-width:400px){
+
+    .hero-text h1{
+
+        font-size:32px;
+
+    }
+
+    .hero-image img{
+
+        width:220px;
+
+    }
+
+    .hero-stats{
+
+        flex-direction:column;
+
+    }
+
+    .hero-btn{
+
+        width:100%;
+
+    }
+
+    .predict-btn{
+
+        width:100%;
+
+    }
+
+}

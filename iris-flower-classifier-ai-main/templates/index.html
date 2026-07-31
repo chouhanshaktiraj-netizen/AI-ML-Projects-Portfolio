@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iris Flower Classifier AI</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+            Animated Background
+    =========================================== -->
+
+    <div class="background">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- ==========================================
+                    Navigation
+    =========================================== -->
+
+    <nav>
+
+        <div class="logo">
+
+            🌸 IrisAI
+
+        </div>
+
+        <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#flowers">Flowers</a></li>
+
+            <li><a href="#predict">Predict</a></li>
+
+            <li><a href="#about">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ==========================================
+                    HERO SECTION
+    =========================================== -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Iris Flower
+
+                <span>Classifier AI</span>
+
+            </h1>
+
+            <p>
+
+                Predict Iris flower species using a Machine Learning Random Forest model
+                trained with Scikit-Learn, deployed using Flask, containerized with
+                Docker, and presented through a modern AI-powered web application.
+
+            </p>
+
+            <a href="#predict" class="hero-btn">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Try Now
+
+            </a>
+
+            <!-- Hero Statistics -->
+
+            <div class="hero-stats">
+
+                <div class="stat">
+
+                    <h2>150+</h2>
+
+                    <p>Predictions</p>
+
+                </div>
+
+                <div class="stat">
+
+                    <h2>97%</h2>
+
+                    <p>Accuracy</p>
+
+                </div>
+
+                <div class="stat">
+
+                    <h2>3</h2>
+
+                    <p>Flower Classes</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="{{ url_for('static', filename='images/setosa.jpg') }}"
+                 alt="Iris Flower">
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+                FLOWER GALLERY
+    =========================================== -->
+
+    <section id="flowers" class="flowers">
+
+        <h2>Flower Species</h2>
+
+        <p>
+
+            Explore the three Iris flower species used to train the Machine Learning model.
+
+        </p>
+
+        <div class="flower-grid">
+                        <!-- Setosa -->
+
+            <div class="flower-card">
+
+                <div class="card-icon">
+                    🌸
+                </div>
+
+                <img src="{{ url_for('static', filename='images/setosa.jpg') }}"
+                     alt="Setosa">
+
+                <h3>Setosa</h3>
+
+                <p>
+                    Recognized by its short petals and excellent class separation,
+                    making it one of the easiest Iris species to classify.
+                </p>
+
+            </div>
+
+            <!-- Versicolor -->
+
+            <div class="flower-card">
+
+                <div class="card-icon">
+                    🌼
+                </div>
+
+                <img src="{{ url_for('static', filename='images/versicolor.jpg') }}"
+                     alt="Versicolor">
+
+                <h3>Versicolor</h3>
+
+                <p>
+                    A medium-sized Iris species with balanced petal and sepal
+                    measurements that distinguish it from the others.
+                </p>
+
+            </div>
+
+            <!-- Virginica -->
+
+            <div class="flower-card">
+
+                <div class="card-icon">
+                    🌺
+                </div>
+
+                <img src="{{ url_for('static', filename='images/virginica.jpg') }}"
+                     alt="Virginica">
+
+                <h3>Virginica</h3>
+
+                <p>
+                    The largest Iris species with broad petals and distinctive
+                    botanical characteristics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+                PREDICTION SECTION
+    =========================================== -->
+
+    <section id="predict" class="predict-section">
+
+        <div class="predict-card">
+
+            <h2>
+
+                <i class="fa-solid fa-brain"></i>
+
+                Predict Iris Species
+
+            </h2>
+
+            <div class="form-grid">
+
+                <div class="input-box">
+
+                    <label>Sepal Length (cm)</label>
+
+                    <input
+                        type="number"
+                        id="sl"
+                        step="0.1"
+                        placeholder="Example: 5.1">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Sepal Width (cm)</label>
+
+                    <input
+                        type="number"
+                        id="sw"
+                        step="0.1"
+                        placeholder="Example: 3.5">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Petal Length (cm)</label>
+
+                    <input
+                        type="number"
+                        id="pl"
+                        step="0.1"
+                        placeholder="Example: 1.4">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Petal Width (cm)</label>
+
+                    <input
+                        type="number"
+                        id="pw"
+                        step="0.1"
+                        placeholder="Example: 0.2">
+
+                </div>
+
+            </div>
+
+            <button
+                class="predict-btn"
+                onclick="predictFlower()">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Predict Flower
+
+            </button>
+
+            <div
+                class="loader"
+                id="loader">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+                    RESULT SECTION
+    =========================================== -->
+
+    <section class="result-section">
+
+        <div class="result-card">
+
+            <img
+
+                id="flowerImage"
+
+                src="{{ url_for('static', filename='images/setosa.jpg') }}"
+
+                alt="Prediction"
+
+            >
+
+            <h2 id="prediction">
+
+                Prediction
+
+            </h2>
+
+            <p id="confidence">
+
+                Confidence : --
+
+            </p>
+
+            <div class="progress">
+
+                <div id="confidenceBar"></div>
+
+            </div>
+
+            <div class="probability-box">
+
+                <!-- Setosa -->
+
+                <div class="prob">
+
+                    <span>
+
+                        <strong>Setosa</strong>
+
+                    </span>
+
+                    <div class="small-bar">
+
+                        <div id="setosaBar"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Versicolor -->
+
+                <div class="prob">
+
+                    <span>
+
+                        <strong>Versicolor</strong>
+
+                    </span>
+
+                    <div class="small-bar">
+
+                        <div id="versicolorBar"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Virginica -->
+
+                <div class="prob">
+
+                    <span>
+
+                        <strong>Virginica</strong>
+
+                    </span>
+
+                    <div class="small-bar">
+
+                        <div id="virginicaBar"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+        <!-- ==========================================
+                    ABOUT SECTION
+    =========================================== -->
+
+    <section id="about" class="about">
+
+        <h2>About This Project</h2>
+
+        <p>
+
+            This project demonstrates a complete Machine Learning deployment
+            pipeline using the famous Iris dataset. A Random Forest classifier
+            was trained with Scikit-Learn, deployed as a Flask REST API,
+            containerized using Docker, and integrated with a modern,
+            responsive web interface built using HTML, CSS and JavaScript.
+
+            Users can enter flower measurements, obtain real-time predictions,
+            confidence scores, and probability distributions through an
+            interactive AI-powered dashboard.
+
+        </p>
+
+    </section>
+
+    <!-- ==========================================
+                    FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- Logo -->
+
+            <div class="footer-logo">
+
+                <h2>🌸 IrisAI</h2>
+
+                <p>
+
+                    AI-powered Iris Flower Classification using Machine
+                    Learning, Flask REST API, Docker, HTML, CSS and JavaScript.
+
+                </p>
+
+            </div>
+
+            <!-- Links -->
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li><a href="#home">Home</a></li>
+
+                    <li><a href="#flowers">Flowers</a></li>
+
+                    <li><a href="#predict">Predict</a></li>
+
+                    <li><a href="#about">About</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Technologies -->
+
+            <div class="footer-contact">
+
+                <h3>Technology</h3>
+
+                <p>
+
+                    <i class="fa-solid fa-code"></i>
+
+                    Flask
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    Scikit-Learn
+
+                </p>
+
+                <p>
+
+                    <i class="fa-brands fa-docker"></i>
+
+                    Docker
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                    Random Forest
+
+                </p>
+
+                <div class="social-icons">
+
+                    <!-- Replace # with your links -->
+
+                    <a href="#">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-linkedin"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-instagram"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2025
+
+                <span>Iris Flower Classifier AI</span>
+
+                | Developed by <strong>Shaktiraj Singh</strong>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ==========================================
+                JAVASCRIPT
+    =========================================== -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
