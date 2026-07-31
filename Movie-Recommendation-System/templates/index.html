@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CineVerse AI</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-film"></i>
+
+        <h2>CineVerse AI</h2>
+
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#discover">Discover</a>
+
+        <a href="#trending">Trending</a>
+
+        <a href="#favorites">Favorites</a>
+
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="badge">
+
+            AI Powered Recommendation
+
+        </span>
+
+        <h1>
+
+            Discover Your Next
+
+            <span>Favorite Movie</span>
+
+        </h1>
+
+        <p>
+
+            Personalized movie recommendations powered by Machine Learning,
+            Flask and TMDB.
+
+        </p>
+
+        <div class="search-area">
+
+            <input
+
+                id="movieInput"
+
+                placeholder="Search movies..."
+
+                autocomplete="off">
+
+            <button id="recommendBtn">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Recommend
+
+            </button>
+
+        </div>
+
+        <div id="suggestions"></div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+<h3>AI Recommendations</h3>
+
+<p>
+
+Content based recommendation engine.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fa-solid fa-clapperboard"></i>
+
+<h3>5000+ Movies</h3>
+
+<p>
+
+Large TMDB movie database.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fa-solid fa-star"></i>
+
+<h3>Ratings</h3>
+
+<p>
+
+Live ratings & metadata from TMDB.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3>Fast</h3>
+
+<p>
+
+Recommendations in milliseconds.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= LOADER ================= -->
+
+<section id="loader" class="loader">
+
+<div class="spinner"></div>
+
+<h2>
+
+Finding the perfect recommendations...
+
+</h2>
+
+</section>
+
+<!-- ================= RESULTS ================= -->
+
+<section id="discover" class="discover">
+
+<div class="section-title">
+
+<h2>
+
+Recommended Movies
+
+</h2>
+
+<p>
+
+Movies selected specially for you.
+
+</p>
+
+</div>
+
+<div id="movieContainer"
+
+class="movie-grid">
+
+</div>
+
+</section>
+<!-- ================= MOVIE MODAL ================= -->
+
+<div id="movieModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-modal">&times;</span>
+
+        <div class="modal-left">
+
+            <img id="modalPoster" src="" alt="Movie Poster">
+
+        </div>
+
+        <div class="modal-right">
+
+            <h2 id="modalTitle"></h2>
+
+            <p><strong>⭐ Rating:</strong> <span id="modalRating"></span></p>
+
+            <p><strong>🎭 Genres:</strong> <span id="modalGenres"></span></p>
+
+            <p><strong>📅 Release:</strong> <span id="modalRelease"></span></p>
+
+            <p><strong>⏱ Runtime:</strong> <span id="modalRuntime"></span></p>
+
+            <h3>Overview</h3>
+
+            <p id="modalOverview"></p>
+
+            <div class="modal-buttons">
+
+                <button id="favoriteBtn">
+                    ❤️ Favorite
+                </button>
+
+                <button id="trailerBtn">
+                    ▶ Watch Trailer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div>
+
+<h2>
+
+🎬 CineVerse AI
+
+</h2>
+
+<p>
+
+Machine Learning Movie Recommendation System
+
+</p>
+
+</div>
+
+<div>
+
+<p>
+
+Built using Flask • Scikit-learn • TMDB API
+
+</p>
+
+</div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
